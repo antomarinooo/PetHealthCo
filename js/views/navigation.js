@@ -171,7 +171,7 @@ function renderChrome() {
       </button>
       <button data-pet-tab="historial" ${!activePet ? 'disabled' : ''} class="flex flex-col items-center justify-center py-1 rounded-lg text-[11px] ${ui.scope === 'pet' && ui.petTab === 'historial' ? 'font-semibold text-[var(--ink)] bg-[var(--surface-2)]' : 'text-[var(--muted)]'}">
         ${ICONS.history}
-        <span class="mt-0.5 truncate">${t('sec_historial').split(' ')[0]}</span>
+        <span class="mt-0.5 truncate">${getPrefs().lang === 'es' ? 'Historial' : 'History'}</span>
       </button>
       <button id="mob-open-drawer" class="flex flex-col items-center justify-center py-1 rounded-lg text-[11px] text-[var(--muted)]">
         ${ICONS.menu}

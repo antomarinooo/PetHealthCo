@@ -19,7 +19,7 @@ function renderPetProfileAndModules(pet) {
 
       <div class="ui-card p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div><span class="text-[var(--muted)] block">${t('speciesBreed')}</span><span class="font-medium">${esc(getSpeciesLabel(pet))} ${pet.breed ? `· ${esc(pet.breed)}` : ''}</span></div>
-        <div><span class="text-[var(--muted)] block">${t('sexStatus')}</span><span class="font-medium">${esc(pet.sex || '—')} · ${esc(pet.neutered || '—')}</span></div>
+        <div><span class="text-[var(--muted)] block">${t('sexStatus')}</span><span class="font-medium">${esc(sexLabel(pet.sex) || '—')} · ${esc(neuteredLabel(pet.neutered) || '—')}</span></div>
         <div><span class="text-[var(--muted)] block">${t('ageBirth')}</span><span class="font-medium">${calculatePetAge(pet.birthDate)} (${fmtDate(pet.birthDate)})</span></div>
         <div><span class="text-[var(--muted)] block">Microchip</span><span class="font-medium">${esc(pet.microchip || '—')}</span></div>
         <div><span class="text-[var(--muted)] block">Veterinarian</span><span class="font-medium">${esc(pet.vetDoctor || '—')} ${pet.vetClinic ? `· ${esc(pet.vetClinic)}` : ''}</span></div>

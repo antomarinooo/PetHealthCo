@@ -37,7 +37,11 @@ function getPrefs() {
 
 function savePrefs(patch) {
   const next = { ...getPrefs(), ...patch };
-  localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+  } catch (e) {
+    console.warn('Could not save preferences:', e);
+  }
   return next;
 }
 

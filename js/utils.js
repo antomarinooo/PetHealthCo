@@ -85,3 +85,14 @@ function catBadgeHtml(k) {
   const col = CATEGORIES[k]?.color || 'var(--c-o)';
   return `<span class="cat-tag" style="--cat-color:${col}"><span class="cat-dot"></span>${esc(getCatLabel(k))}</span>`;
 }
+
+// Los valores guardados no cambian; solo se traduce lo que se muestra.
+function sexLabel(v) {
+  if (getPrefs().lang === 'es') return v || '';
+  return { Macho: 'Male', Hembra: 'Female' }[v] || v || '';
+}
+
+function neuteredLabel(v) {
+  if (getPrefs().lang !== 'es') return v || '';
+  return { Neutered: 'Esterilizado', Spayed: 'Esterilizada', Intact: 'Sin esterilizar', Unknown: 'No se sabe' }[v] || v || '';
+}

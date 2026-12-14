@@ -105,7 +105,7 @@ function renderPetDashboard(pet) {
               </span>
             </div>
             <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">
-              ${calculatePetAge(pet.birthDate)} · ${esc(pet.sex || '')} · ${esc(pet.neutered || '')}
+              ${calculatePetAge(pet.birthDate)} · ${esc(sexLabel(pet.sex) || '')} · ${esc(neuteredLabel(pet.neutered) || '')}
             </p>
           </div>
         </div>

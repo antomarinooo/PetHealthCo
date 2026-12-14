@@ -123,8 +123,8 @@ function renderHistoryView(pet = null) {
       ${ui.statusMsg ? `<div class="ui-card-subtle px-4 py-2.5 text-xs flex items-center justify-between"><span>${ui.statusMsg}</span><button data-clear-msg="1" class="text-[var(--muted)]">${t('close')}</button></div>` : ''}
 
       <div class="ui-card p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <input id="inp-hist-search" type="search" value="${esc(ui.histSearch)}" placeholder="${t('searchSymptomPlaceholder')}" class="input-field">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <input id="inp-hist-search" type="search" value="${esc(ui.histSearch)}" placeholder="${t('searchSymptomPlaceholder')}" class="input-field col-span-2 sm:col-span-1">
           ${isGlobal ? `
             <select id="sel-hist-pet" class="input-field">
               <option value="">${t('allPets')}</option>
@@ -146,8 +146,8 @@ function renderHistoryView(pet = null) {
               return `<option value="${val}" ${ui.histMonth === val ? 'selected' : ''}>${m}</option>`;
             }).join('')}
           </select>
-          <input id="inp-hist-from" type="date" value="${esc(ui.histFrom)}" class="input-field" title="${t('fromDate')}">
-          <input id="inp-hist-to" type="date" value="${esc(ui.histTo)}" class="input-field" title="${t('toDate')}">
+          <label class="text-[11px] text-[var(--muted)]">${t('fromDate')}<input id="inp-hist-from" type="date" value="${esc(ui.histFrom)}" class="input-field" title="${t('fromDate')}"></label>
+          <label class="text-[11px] text-[var(--muted)]">${t('toDate')}<input id="inp-hist-to" type="date" value="${esc(ui.histTo)}" class="input-field" title="${t('toDate')}"></label>
           <input id="inp-hist-med" type="text" value="${esc(ui.histMed)}" placeholder="${t('relatedMed')}..." class="input-field">
         </div>
 

@@ -80,7 +80,7 @@ function renderPetsOverview() {
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
                           <h2 class="text-base font-semibold truncate">${esc(pet.name)}</h2>
-                          ${pet.favorite ? `<span class="text-amber-500">${ICONS.starFill}</span>` : ''}
+                          
                         </div>
                         <p class="text-xs text-[var(--muted)] truncate">${esc(getSpeciesLabel(pet))}${pet.breed ? ` · ${esc(pet.breed)}` : ''}</p>
                         <p class="text-xs text-[var(--muted)] mt-0.5">${calculatePetAge(pet.birthDate)}</p>

@@ -268,6 +268,11 @@ document.addEventListener('click', async e => {
       return;
     }
     const id = btn.dataset.delPet;
+    for (const name of ['records', 'medications', 'nutrition', 'vaccines', 'reminders', 'attachments']) {
+      for (const item of await dbGetAll(name)) {
+        if (item.petId === id) await dbDelete(name, item.id);
+      }
+    }
     await dbDelete('pets', id);
     await reloadStoreFromDB();
     syncStoreToLocalStorage();

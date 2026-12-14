@@ -69,7 +69,7 @@ function renderReportsView(pet) {
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div><span class="text-[var(--muted)] block">${t('speciesBreed')}</span><span class="font-medium">${esc(getSpeciesLabel(pet))} ${pet.breed ? `· ${esc(pet.breed)}` : ''}</span></div>
-          <div><span class="text-[var(--muted)] block">${t('sexStatus')}</span><span class="font-medium">${esc(pet.sex || '—')} · ${esc(pet.neutered || '—')}</span></div>
+          <div><span class="text-[var(--muted)] block">${t('sexStatus')}</span><span class="font-medium">${esc(sexLabel(pet.sex) || '—')} · ${esc(neuteredLabel(pet.neutered) || '—')}</span></div>
           <div><span class="text-[var(--muted)] block">${t('ageBirth')}</span><span class="font-medium">${calculatePetAge(pet.birthDate)}</span></div>
           <div><span class="text-[var(--muted)] block">${t('recentWeight')}</span><span class="font-medium">${getPetWeights(pet.id).at(-1)?.kg || '—'} ${getPrefs().weightUnit || 'kg'}</span></div>
         </div>
@@ -139,7 +139,7 @@ function generateFormattedVeterinaryPDF(pet) {
 
   <div class="meta-grid">
     <div><span>${t('ageBirth')}</span><strong>${calculatePetAge(pet.birthDate)}</strong></div>
-    <div><span>${t('sexStatus')}</span><strong>${esc(pet.sex || '—')} · ${esc(pet.neutered || '—')}</strong></div>
+    <div><span>${t('sexStatus')}</span><strong>${esc(sexLabel(pet.sex) || '—')} · ${esc(neuteredLabel(pet.neutered) || '—')}</strong></div>
     <div><span>${t('recentWeight')}</span><strong>${weights.at(-1)?.kg || '—'} ${unit}</strong></div>
     <div><span>Microchip</span><strong>${esc(pet.microchip || '—')}</strong></div>
   </div>
@@ -151,7 +151,7 @@ function generateFormattedVeterinaryPDF(pet) {
   ${meds.length ? `
     <h2>${t('sec_meds')}</h2>
     <table>
-      <thead><tr><th>Medication</th><th>Dose / Regimen</th><th>Start</th><th>Notes</th></tr></thead>
+      <thead><tr>${(isEn ? ['Medication','Dose / Regimen','Start','Notes'] : ['Medicamento','Dosis / pauta','Inicio','Notas']).map(h => `<th>${h}</th>`).join('')}</tr></thead>
       <tbody>
         ${meds.map(m => `<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.dose || '')} · ${esc(m.frequency || '')}</td><td>${fmtDate(m.startDate)}</td><td>${esc(m.notes || '')}</td></tr>`).join('')}
       </tbody>
@@ -161,7 +161,7 @@ function generateFormattedVeterinaryPDF(pet) {
   ${vacs.length ? `
     <h2>${t('sec_vaccines')}</h2>
     <table>
-      <thead><tr><th>Type</th><th>Name / Brand</th><th>Date</th><th>Next due</th></tr></thead>
+      <thead><tr>${(isEn ? ['Type','Name / Brand','Date','Next due'] : ['Tipo','Nombre / marca','Fecha','Próxima']).map(h => `<th>${h}</th>`).join('')}</tr></thead>
       <tbody>
         ${vacs.map(v => `<tr><td>${esc(v.kind)}</td><td>${esc(v.name)} ${v.brand ? `(${esc(v.brand)})` : ''}</td><td>${fmtDate(v.date)}</td><td>${v.nextDate ? fmtDate(v.nextDate) : '—'}</td></tr>`).join('')}
       </tbody>
@@ -170,7 +170,7 @@ function generateFormattedVeterinaryPDF(pet) {
 
   <h2>${t('includedRecords')} (${filtered.length})</h2>
   <table>
-    <thead><tr><th style="width:110px;">Date</th><th style="width:140px;">Category</th><th>Clinical Description</th></tr></thead>
+    <thead><tr><th style="width:110px;">${isEn ? 'Date' : 'Fecha'}</th><th style="width:140px;">${isEn ? 'Category' : 'Categoría'}</th><th>${isEn ? 'Clinical Description' : 'Descripción clínica'}</th></tr></thead>
     <tbody>
       ${filtered.map(r => `<tr><td>${fmtDate(r)}${r.h ? `<br><span style="color:#71717a;font-size:10px;">${esc(r.h)}</span>` : ''}</td><td>${esc(getCatLabel(r.k))}</td><td>${esc(buildRecordSummaryText(r))}</td></tr>`).join('')}
     </tbody>
