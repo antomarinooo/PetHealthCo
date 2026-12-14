@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PetHealth & Co — Better care, healthier lives</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="js/tailwind-config.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="antialiased">
+
+  <div id="floating-tooltip" role="tooltip" aria-hidden="true"></div>
+  <div id="modal-root" class="no-print"></div>
+
+  <div id="app" class="min-h-screen flex flex-col lg:flex-row">
+    <aside id="sidebar" class="no-print hidden lg:flex lg:w-[264px] lg:flex-col lg:fixed lg:inset-y-0 border-r border-[var(--border)] bg-[var(--sidebar-bg)] z-30"></aside>
+
+    <header id="mobile-header" class="no-print lg:hidden sticky top-0 z-20 flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]"></header>
+
+    <main id="main" class="flex-1 lg:pl-[264px] pb-24 lg:pb-16">
+      <div id="desktop-topbar" class="no-print hidden lg:flex items-center justify-between px-8 py-3.5 border-b border-[var(--border)] bg-[var(--bg)] sticky top-0 z-20"></div>
+      <div id="view-container" class="max-w-5xl mx-auto px-4 sm:px-8 pt-6 sm:pt-7"></div>
+    </main>
+
+    <nav id="mobile-nav" class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 pb-[calc(0.4rem+env(safe-area-inset-bottom,0px))]"></nav>
+
+    <div id="mobile-drawer" class="no-print hidden fixed inset-0 z-40 lg:hidden">
+      <div id="drawer-backdrop" class="fixed inset-0 bg-black/30"></div>
+      <div class="fixed bottom-0 inset-x-0 rounded-t-2xl border-t border-[var(--border)] bg-[var(--surface)] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] max-h-[84vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="font-semibold text-sm">PetHealth & Co</div>
+            <div class="text-[11px] text-[var(--muted)]">Better care, healthier lives</div>
+          </div>
+          <button id="drawer-close" class="btn text-xs py-1 px-2.5"></button>
+        </div>
+        <div id="drawer-content"></div>
+      </div>
+    </div>
+  </div>
+
+<script src="js/i18n.js"></script>
+<script src="js/constants.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/state.js"></script>
+<script src="js/views/navigation.js"></script>
+<script src="js/views/overview.js"></script>
+<script src="js/views/pet-dashboard.js"></script>
+<script src="js/views/history.js"></script>
+<script src="js/views/grouped.js"></script>
+<script src="js/views/analytics.js"></script>
+<script src="js/views/reports.js"></script>
+<script src="js/views/profile.js"></script>
+<script src="js/views/modals.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
